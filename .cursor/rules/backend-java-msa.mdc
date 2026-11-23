@@ -1,7 +1,7 @@
 ---
 description: Java/Spring DTO, Entity, DB 네이밍, 서비스 간 통신
 globs: "**/*.java,**/application*.yml"
-alwaysApply: false
+alwaysApply: true
 ---
 
 # 백엔드 MSA
@@ -17,9 +17,8 @@ alwaysApply: false
 
 ## Entity
 
-- 단수형으로 작성한다.
-- `Entity` 접미사를 붙이지 않는다. `PostEntity` 대신 `Post`.
-- 테이블명은 snake_case로 적는다. 문서에 적힌 예시는 `Member`, `Product`다. 예시와 snake_case가 다르므로, 테이블명을 임의로 고르지 말고 사용자에게 확인한다.
+- `Entity` 클래스명은 단수형, PascalCase로 작성한다. 접미사는 붙이지 않는다.
+- DB 테이블명은 합성어의 경우, 언더바를 사용해서 구분한다.
 - 필드명은 camelCase로 적는다. 예: `memberId`, `createdAt`
 - PK 필드명은 엔티티명 + `Id`다. 예: `productId`, `memberId`
 
@@ -38,3 +37,24 @@ alwaysApply: false
 - API 호출의 연결 시간과 응답 시간 제한은 1분으로 한다.
 - 외부 서비스 호출이 실패하면 예외를 처리하고 로그를 남긴다.
 - 서비스 간 API가 바뀌면 연관 서비스에 미리 공유한다.
+
+## MSA Gateway 라우팅 규칙
+
+- API Gateway는 클라이언트 요청을 받아 URL 경로에 따라 대상 서비스를 선택한다.
+- Gateway는 컨트롤러를 직접 탐색하지 않으며, 요청을 전달받은 서비스가 해당 컨트롤러를 매핑한다.
+- 서비스별 Gateway 라우팅 경로는 서로 중복되지 않도록 정의한다.
+- 각 서비스는 정해진 API 경로 접두사를 사용한다.
+- 신규 서비스 추가 또는 API 경로 변경 시 기존 Gateway 라우팅 규칙과의 충돌 여부를 확인한다.
+- Gateway의 라우팅 설정 변경은 담당자와 협의한 후 PR을 통해 반영한다.
+
+**서비스별 API 경로 예시**
+
+| 서비스 | API 경로 |
+|---|---|
+| 회원 | `/api/v1/members/**` |
+| 상품 | `/api/v1/products/**` |
+| 구매 | `/api/v1/orders/**` |
+| 결제 | `/api/v1/payments/**` |
+| 채팅 | `/api/v1/chats/**` |
+
+※ 서비스 내부 컨트롤러 경로가 다른 서비스와 동일하더라도 Gateway 라우팅 경로가 구분되어 있다면 충돌하지 않는다. 
