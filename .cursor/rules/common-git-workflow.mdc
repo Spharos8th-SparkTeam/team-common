@@ -7,11 +7,12 @@ alwaysApply: true
 
 ## 브랜치
 
-- 전략은 `main`(배포) / `develop` / `feature`로 한다.
+- 브랜치 종류는 `main`(배포) / `develop` / `feature` 3가지로 한정한다.
+- 모든 수정 사항을 푸시할 때에는 `feature` 브랜치를 먼저 생성한 후 `develop` 브랜치로 푸시한다.
 - `feature`는 기능 명세서의 화면 구분 단위로 나눈다. 예: `feature/2-signUp`, `feature/6-logIn`
 - 더 나눠야 하면 해당 서비스 담당자가 팀원에게 언급한 뒤 분리한다.
 - 화면 구분 하나가 완성되면 `develop`으로 PR을 요청한다.
-- 이름은 `타입/이슈번호-작업내용`으로 한다. 첫 글자는 소문자, 합성어는 대문자로 구분한다(sign up → signUp).
+- 이름은 `브랜치 종류/이슈번호-작업내용`으로 한다. 첫 글자는 소문자, 합성어는 대문자로 구분한다(sign up → signUp).
 
 ## Issue 및 Branch 생성 순서 규칙
 
@@ -40,13 +41,12 @@ alwaysApply: true
 
 - Branch 이름에는 반드시 연결된 GitHub Issue 번호를 포함한다.
 - Branch는 Issue 생성 후 번호를 확인한 다음 생성한다.
-- Branch 이름은 `{type}/{issue-number}-{description}` 형식을 따른다.
+- Branch 이름은 `{branch-type}/{issue-number}-{description}` 형식을 따른다.
 - Issue 번호는 실제 GitHub에서 부여된 번호와 일치해야 한다.
 
 예시:
 - `feature/2-signUp`
-- `fix/3-loginError`
-- `refactor/4-memberService`
+- `feature/3-readmeIntro`
 
 ### 4. Issue와 Branch 일관성
 
